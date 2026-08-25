@@ -10,7 +10,11 @@ import router from "./routes/product.route.js";
 dotenv.config()
 const app = express()
 // middleware
-app.use(cors({origin: "http://localhost:5173", credentials:true}))
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://mongodb-crud-plum.vercel.app"
+]
+app.use(cors({allow: "allowedOrigins", credentials:true}))
 app.use(helmet())
 app.use(morgan("dev"))
 app.use(express.json())
